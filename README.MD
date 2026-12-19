@@ -317,8 +317,8 @@ systemctl --user enable --now lwasunproc
 systemctl --user status lwasunproc
 ```
 
-The `lwasunproc` user service runs realtime mode with `--ingest-lustre --log-dir /fast/tmp/rt_log --el-valid 13.5 --workers 8 --scan-interval 12 --fch-pols I --threads 16 --do-refraction --no-logging`, so it queues
-only timestamps where the Sun is at least `13.5 deg` above the OVRO horizon. `--log-dir /fast/tmp/rt_log` keeps log and summary artifacts off the Lustre ingest tree. `--no-logging` disables the manager log file and per-worker stdout/stderr logs to reduce realtime IO; small per-task summary files are still published under `/fast/tmp/rt_log`.
+The `lwasunproc` user service runs realtime mode with `--ingest-lustre --log-dir /fast/tmp/rt_log --el-valid 12 --workers 8 --scan-interval 12 --fch-pols I --threads 16 --do-refraction --no-logging`, so it queues
+only timestamps where the Sun is at least `12 deg` above the OVRO horizon. `--log-dir /fast/tmp/rt_log` keeps log and summary artifacts off the Lustre ingest tree. `--no-logging` disables the manager log file and per-worker stdout/stderr logs to reduce realtime IO; small per-task summary files are still published under `/fast/tmp/rt_log`.
 
 When realtime mode is run with `--do-refraction`, successful Stokes `I` refraction products are published as level 1.5. For example:
 
